@@ -1,0 +1,63 @@
+{
+ "note": "Plain-language questions written without using the technique's own name. 'expect' lists acceptable answers; a sub-technique also counts for its parent and the other way round in the lenient score. The test set was written before any tuning and was only run after the method was fixed on the dev set.",
+ "test": [
+  {"q": "attackers email a fake invoice with a harmful Word document attached", "expect": ["T1566.001"]},
+  {"q": "a message with a link to a fake login page that steals your password", "expect": ["T1566.002"]},
+  {"q": "trying thousands of passwords against one account until one works", "expect": ["T1110.001"]},
+  {"q": "trying one common password like Summer2024 against every account in the company", "expect": ["T1110.003"]},
+  {"q": "using a stolen employee username and password to sign in like a normal user", "expect": ["T1078"]},
+  {"q": "reading passwords out of the memory of the Windows login process with Mimikatz", "expect": ["T1003.001"]},
+  {"q": "running malicious commands through PowerShell", "expect": ["T1059.001"]},
+  {"q": "adding a program to the registry so it starts every time the user logs in", "expect": ["T1547.001"]},
+  {"q": "creating a scheduled task so malware runs every hour", "expect": ["T1053.005"]},
+  {"q": "remotely controlling another computer over remote desktop with stolen logins", "expect": ["T1021.001"]},
+  {"q": "scanning the network to find which computers have open ports", "expect": ["T1046"]},
+  {"q": "downloading extra hacking tools onto a hacked machine with certutil", "expect": ["T1105"]},
+  {"q": "encrypting all the files on a company's servers and demanding payment to unlock them", "expect": ["T1486"]},
+  {"q": "deleting the Windows event logs to hide what happened", "expect": ["T1685.005"]},
+  {"q": "hiding stolen data inside DNS queries", "expect": ["T1071.004", "T1048.003", "T1048"]},
+  {"q": "sending the stolen files out to a cloud storage site like Dropbox", "expect": ["T1567.002"]},
+  {"q": "malware that checks in with its control server every few minutes over HTTPS", "expect": ["T1071.001", "T1573", "T1029"]},
+  {"q": "putting code into another running program so it hides inside it", "expect": ["T1055"]},
+  {"q": "packing or encrypting malware so antivirus cannot read it", "expect": ["T1027.002", "T1027"]},
+  {"q": "recording every key the user types", "expect": ["T1056.001"]},
+  {"q": "taking pictures of the user's screen", "expect": ["T1113"]},
+  {"q": "exploiting a bug in a public website to get into the network", "expect": ["T1190"]},
+  {"q": "tricking an employee into running a file they downloaded", "expect": ["T1204.002"]},
+  {"q": "copying the Active Directory database to get every password hash", "expect": ["T1003.003"]},
+  {"q": "stealing session cookies from the browser to skip multi-factor sign-in", "expect": ["T1539", "T1550.004"]},
+  {"q": "sending a user so many sign-in approval requests on their phone that they finally accept", "expect": ["T1621"]},
+  {"q": "turning off the antivirus or other security tools", "expect": ["T1685"]},
+  {"q": "listing all the user accounts in the domain", "expect": ["T1087.002"]},
+  {"q": "leaving an infected USB stick around so it spreads to computers", "expect": ["T1091"]},
+  {"q": "hijacking a software update so customers install malware", "expect": ["T1195.002"]}
+ ],
+ "colab": [
+  {"q": "how do attackers trick users into giving credentials or clicking links?", "expect": ["T1566", "T1566.001", "T1566.002"]},
+  {"q": "tools hackers use to execute code on compromised systems", "expect": ["T1059", "T1059.001"]},
+  {"q": "how do attackers use legitimate accounts to stay hidden?", "expect": ["T1078", "T1078.002"]},
+  {"q": "how attackers move between computers in a network", "expect": ["T1021", "T1021.001"]},
+  {"q": "ways intruders hop from one machine to another", "expect": ["T1021", "T1021.001"]}
+ ],
+ "dev": [
+  {"q": "guessing passwords to break into accounts", "expect": ["T1110"]},
+  {"q": "setting up a new Windows service so the backdoor survives reboots", "expect": ["T1543.003"]},
+  {"q": "stealing saved passwords from the web browser", "expect": ["T1555.003"]},
+  {"q": "moving files out of the network over the same channel used for commands", "expect": ["T1041"]},
+  {"q": "using WMI to run commands on remote machines", "expect": ["T1047"]},
+  {"q": "wiping the shell history on a Linux server", "expect": ["T1070.003"]},
+  {"q": "breaking into a company through its internet-facing VPN box", "expect": ["T1190", "T1133"]},
+  {"q": "abusing rundll32 to run a malicious DLL", "expect": ["T1218.011"]},
+  {"q": "making a new administrator account to keep access", "expect": ["T1136"]},
+  {"q": "renaming malware so it looks like a normal system file", "expect": ["T1036"]},
+  {"q": "watching network traffic to capture passwords sent in plain text", "expect": ["T1040"]},
+  {"q": "getting admin rights by exploiting a bug in the operating system", "expect": ["T1068"]}
+ ],
+ "out_of_scope": [
+  "what is the best chicken rice in Singapore",
+  "how do I bake sourdough bread",
+  "what is the capital of France",
+  "how should I revise for my chemistry exam",
+  "recommend a good fantasy novel"
+ ]
+}
