@@ -1,0 +1,49 @@
+{
+  "name": "ATT&CK Assistant",
+  "slug": "attack-assistant",
+  "repo": "devadd2105-max/ATTACK-Assistant",
+  "tagline": "Describe what an attacker did in everyday words, and get the matching ATT&CK techniques.",
+  "banner_tagline": "Plain-language search over MITRE ATT&CK, scored on a fixed test set",
+  "summary": "ATT&CK Assistant searches all 706 Enterprise techniques and sub-techniques from MITRE's own data, with their tactics, mitigations, detection strategies and links. It can also build a grounded prompt, so any chat model answers only from the techniques it was given.",
+  "chips": ["MITRE ATT&CK", "BM25", "TF-IDF", "Rank fusion", "Python"],
+  "stats": [
+    {"value": "706", "label": "Enterprise techniques searched", "note": "MITRE data dated 4 Nov 2026"},
+    {"value": "26/30", "label": "test questions with the right technique family in the top 5"},
+    {"value": "23/30", "label": "with the exact technique in the top 5"},
+    {"value": "5/5", "label": "off-topic questions turned away"}
+  ],
+  "sections": [
+    {"id": "how", "title": "how it searches", "blocks": [
+      {"type": "log", "items": [
+        {"tag": "info", "label": "1", "text": "**BM25**, written from scratch: scores techniques by shared words, giving rare words more weight."},
+        {"tag": "info", "label": "2", "text": "**TF-IDF with cosine similarity** over single words and word pairs (scikit-learn)."},
+        {"tag": "info", "label": "3", "text": "The two rankings are combined with **reciprocal rank fusion**."},
+        {"tag": "info", "label": "4", "text": "A short **word bridge** maps everyday words to ATT&CK's vocabulary (\"wipe\" to \"clear\", \"backdoor\" to \"persistence\")."}]},
+      {"type": "p", "text": "Questions that are not about attacker behaviour get \"Not in ATT&CK knowledge base\" instead of a forced answer."}
+    ]},
+    {"id": "results", "title": "results", "blocks": [
+      {"type": "p", "text": "12 dev questions were used to choose the method. The 30 test questions were written before that and run once, after the method was fixed. None of them use the technique's own name. Full results: [reports/evaluation.md](https://github.com/devadd2105-max/ATTACK-Assistant/blob/main/reports/evaluation.md)."},
+      {"type": "table", "head": ["Method", "Exact technique, top 5", "Right family, top 3", "Right family, top 5"], "num": [1, 2, 3], "rows": [
+        ["Hybrid with word bridge (default)", "23 of 30", "24 of 30", "26 of 30"],
+        ["BM25 only", "23 of 30", "26 of 30", "26 of 30"],
+        ["TF-IDF only", "23 of 30", "22 of 30", "26 of 30"]]},
+      {"type": "callout", "text": "**What the results say:** the hybrid method did not beat plain BM25 on the test set, even though it was better on the dev questions. With 12 dev questions, that difference was noise."}
+    ]},
+    {"id": "limits", "title": "honest limits", "blocks": [
+      {"type": "log", "items": [
+        {"tag": "warn", "label": "LIMIT", "text": "**The exact sub-technique is hard.** It is first for only 11 of 30 questions. ATT&CK has many near-identical sub-techniques."},
+        {"tag": "warn", "label": "LIMIT", "text": "**Keywords miss meaning.** \"Ways intruders hop from one machine to another\" shares almost no words with the technique it means. Of 5 questions from an earlier Colab test with embeddings, 2 are in the top 5 here."},
+        {"tag": "warn", "label": "LIMIT", "text": "**The off-topic cut-off is blunt.** It turned away a real question about certutil, even though search ranks the right answer first."},
+        {"tag": "info", "label": "NEXT", "text": "Run this same 30-question test with embeddings over all 706 techniques, to see whether meaning-based search beats keywords at this size."}]}
+    ]},
+    {"id": "run", "title": "run it", "blocks": [
+      {"type": "code", "lines": [
+        "$ pip install -r requirements.txt",
+        "$ python -m attackask ask \"malware that checks in with its control server every few minutes over HTTPS\"",
+        "$ python -m attackask prompt \"how attackers move between computers in a network\"",
+        "$ python -m attackask evaluate --report reports/evaluation.md",
+        "$ python -m unittest discover -s tests"]},
+      {"type": "p", "text": "© The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. ATT&CK® is a registered trademark of The MITRE Corporation."}
+    ]}
+  ]
+}

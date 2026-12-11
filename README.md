@@ -1,3 +1,9 @@
+<!-- terminal-header:start -->
+<p align="center"><img src="assets/banner.svg" alt="ATT&amp;CK Assistant: Plain-language search over MITRE ATT&amp;CK, scored on a fixed test set" width="100%"></p>
+
+<p align="center"><a href="https://devadd2105-max.github.io/ATTACK-Assistant/"><b>Project page</b></a> · <a href="https://devadd2105-max.github.io/ATTACK-Assistant/#run">Run it</a> · <a href="https://devadd2105-max.github.io/">Portfolio</a> · Built by Balamurugan <b>Devadarshan</b></p>
+<!-- terminal-header:end -->
+
 # ATT&CK Assistant
 
 Describe what an attacker did in everyday words, and ATT&CK Assistant finds the matching MITRE ATT&CK techniques, with their tactics, mitigations, detection strategies and links. It can also build a grounded prompt, so any chat model answers only from the techniques it was given.

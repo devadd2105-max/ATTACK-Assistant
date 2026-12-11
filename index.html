@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATT&amp;CK Assistant: Describe what an attacker did in everyday words, and get the matching ATT&amp;CK techniques.</title>
+<meta name="description" content="ATT&amp;CK Assistant searches all 706 Enterprise techniques and sub-techniques from MITRE&#x27;s own data, with their tactics, mitigations, detection strategies and links. It can also build a grounded prompt, so any chat model answers only from the techniques it was given.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<meta property="og:title" content="ATT&amp;CK Assistant: Describe what an attacker did in everyday words, and get the matching ATT&amp;CK techniques.">
+<meta property="og:description" content="ATT&amp;CK Assistant searches all 706 Enterprise techniques and sub-techniques from MITRE&#x27;s own data, with their tactics, mitigations, detection strategies and links. It can also build a grounded prompt, so any chat model answers only from the techniques it was given.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/attack-assistant</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#how">how it searches</a><a href="#results">results</a><a href="#limits">honest limits</a><a href="#run">run it</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/attack-assistant — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./attack-assistant --about<span class="cursor"></span></p>
+      <h1>ATT&amp;CK Assistant</h1>
+      <p class="tagline">Describe what an attacker did in everyday words, and get the matching ATT&amp;CK techniques.</p>
+      <p class="summary">ATT&amp;CK Assistant searches all 706 Enterprise techniques and sub-techniques from MITRE's own data, with their tactics, mitigations, detection strategies and links. It can also build a grounded prompt, so any chat model answers only from the techniques it was given.</p>
+      <ul class="chips" aria-label="ATT&amp;CK techniques and tools"><li>MITRE ATT&amp;CK</li><li>BM25</li><li>TF-IDF</li><li>Rank fusion</li><li>Python</li></ul>
+      <div class="actions">
+        <a class="btn pri" href="https://github.com/devadd2105-max/ATTACK-Assistant">View the code</a>
+        <a class="btn sec" href="#run">Run it</a>
+      </div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key results"><li class="stat"><div class="v">706</div><div class="l">Enterprise techniques searched</div><div class="n">MITRE data dated 4 Nov 2026</div></li><li class="stat"><div class="v">26/30</div><div class="l">test questions with the right technique family in the top 5</div></li><li class="stat"><div class="v">23/30</div><div class="l">with the exact technique in the top 5</div></li><li class="stat"><div class="v">5/5</div><div class="l">off-topic questions turned away</div></li></ul>
+  <section id="how" aria-labelledby="h-how"><h2 id="h-how">how it searches</h2><ul class="log"><li><span class="tag info">1</span><span><strong>BM25</strong>, written from scratch: scores techniques by shared words, giving rare words more weight.</span></li><li><span class="tag info">2</span><span><strong>TF-IDF with cosine similarity</strong> over single words and word pairs (scikit-learn).</span></li><li><span class="tag info">3</span><span>The two rankings are combined with <strong>reciprocal rank fusion</strong>.</span></li><li><span class="tag info">4</span><span>A short <strong>word bridge</strong> maps everyday words to ATT&amp;CK's vocabulary ("wipe" to "clear", "backdoor" to "persistence").</span></li></ul><p>Questions that are not about attacker behaviour get "Not in ATT&amp;CK knowledge base" instead of a forced answer.</p></section><section id="results" aria-labelledby="h-results"><h2 id="h-results">results</h2><p>12 dev questions were used to choose the method. The 30 test questions were written before that and run once, after the method was fixed. None of them use the technique's own name. Full results: <a href="https://github.com/devadd2105-max/ATTACK-Assistant/blob/main/reports/evaluation.md">reports/evaluation.md</a>.</p><div class="tbl"><table><thead><tr><th scope="col">Method</th><th scope="col">Exact technique, top 5</th><th scope="col">Right family, top 3</th><th scope="col">Right family, top 5</th></tr></thead><tbody><tr><td>Hybrid with word bridge (default)</td><td class="num">23 of 30</td><td class="num">24 of 30</td><td class="num">26 of 30</td></tr><tr><td>BM25 only</td><td class="num">23 of 30</td><td class="num">26 of 30</td><td class="num">26 of 30</td></tr><tr><td>TF-IDF only</td><td class="num">23 of 30</td><td class="num">22 of 30</td><td class="num">26 of 30</td></tr></tbody></table></div><div class="callout"><strong>What the results say:</strong> the hybrid method did not beat plain BM25 on the test set, even though it was better on the dev questions. With 12 dev questions, that difference was noise.</div></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">honest limits</h2><ul class="log"><li><span class="tag warn">LIMIT</span><span><strong>The exact sub-technique is hard.</strong> It is first for only 11 of 30 questions. ATT&amp;CK has many near-identical sub-techniques.</span></li><li><span class="tag warn">LIMIT</span><span><strong>Keywords miss meaning.</strong> "Ways intruders hop from one machine to another" shares almost no words with the technique it means. Of 5 questions from an earlier Colab test with embeddings, 2 are in the top 5 here.</span></li><li><span class="tag warn">LIMIT</span><span><strong>The off-topic cut-off is blunt.</strong> It turned away a real question about certutil, even though search ranks the right answer first.</span></li><li><span class="tag info">NEXT</span><span>Run this same 30-question test with embeddings over all 706 techniques, to see whether meaning-based search beats keywords at this size.</span></li></ul></section><section id="run" aria-labelledby="h-run"><h2 id="h-run">run it</h2><pre><code><span class="p">$ </span>pip install -r requirements.txt
+<span class="p">$ </span>python -m attackask ask &quot;malware that checks in with its control server every few minutes over HTTPS&quot;
+<span class="p">$ </span>python -m attackask prompt &quot;how attackers move between computers in a network&quot;
+<span class="p">$ </span>python -m attackask evaluate --report reports/evaluation.md
+<span class="p">$ </span>python -m unittest discover -s tests</code></pre><p>© The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. ATT&amp;CK® is a registered trademark of The MITRE Corporation.</p></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/ATTACK-Assistant">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>
