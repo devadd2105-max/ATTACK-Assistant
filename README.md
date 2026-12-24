@@ -33,7 +33,7 @@ Each technique is indexed by its name (counted three times), tactics, descriptio
 
 ## Results
 
-12 dev questions were used to choose the method. The 30 test questions in `data/questions.json` were written before that and run once, after the method was fixed. None of the questions use the technique's own name. Full results, question by question: [reports/evaluation.md](reports/evaluation.md).
+12 dev questions were used to choose the method. The 30 test questions in `data/questions.json` were written before that and run once, after the method was fixed. Most avoid the technique's own name, but a few use it (PowerShell, scheduled task, DNS). Full results, question by question: [reports/evaluation.md](reports/evaluation.md).
 
 | Method | Exact technique in top 5 | Right technique family in top 3 | Right family in top 5 |
 |---|---|---|---|

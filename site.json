@@ -22,7 +22,7 @@
       {"type": "p", "text": "Questions that are not about attacker behaviour get \"Not in ATT&CK knowledge base\" instead of a forced answer."}
     ]},
     {"id": "results", "title": "results", "blocks": [
-      {"type": "p", "text": "12 dev questions were used to choose the method. The 30 test questions were written before that and run once, after the method was fixed. None of them use the technique's own name. Full results: [reports/evaluation.md](https://github.com/devadd2105-max/ATTACK-Assistant/blob/main/reports/evaluation.md)."},
+      {"type": "p", "text": "12 dev questions were used to choose the method. The 30 test questions were written before that and run once, after the method was fixed. Most avoid the technique's own name, but a few use it (PowerShell, scheduled task, DNS). Full results: [reports/evaluation.md](https://github.com/devadd2105-max/ATTACK-Assistant/blob/main/reports/evaluation.md)."},
       {"type": "table", "head": ["Method", "Exact technique, top 5", "Right family, top 3", "Right family, top 5"], "num": [1, 2, 3], "rows": [
         ["Hybrid with word bridge (default)", "23 of 30", "24 of 30", "26 of 30"],
         ["BM25 only", "23 of 30", "26 of 30", "26 of 30"],

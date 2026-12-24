@@ -1,5 +1,5 @@
 {
- "note": "Plain-language questions written without using the technique's own name. 'expect' lists acceptable answers; a sub-technique also counts for its parent and the other way round in the lenient score. The test set was written before any tuning and was only run after the method was fixed on the dev set.",
+ "note": "Plain-language questions, mostly written without using the technique's own name. 'expect' lists acceptable answers; a sub-technique also counts for its parent and the other way round in the lenient score. The test set was written before any tuning and was only run after the method was fixed on the dev set.",
  "test": [
   {"q": "attackers email a fake invoice with a harmful Word document attached", "expect": ["T1566.001"]},
   {"q": "a message with a link to a fake login page that steals your password", "expect": ["T1566.002"]},
